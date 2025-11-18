@@ -1,0 +1,51 @@
+/<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile | Movie Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="home.html">Home</a>
+    <a href="movie.html">Movie</a>
+    <a href="anime.html">Anime</a>
+    <a href="series.html">Series</a>
+    <a href="profile.html" class="active">Profile</a>
+  </nav>
+
+  <!-- Profile Section -->
+  <div class="profile-container">
+    <img src="robot.png" alt="Profile" class="profile-pic">
+    <h2>Welcome, <span id="profile-username"></span> 👋</h2>
+
+    <div class="button-container">
+      <button class="home-btn" onclick="goHome()">Back To Home</button>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    // Check login
+    const username = localStorage.getItem("loggedInUser");
+    if (username) {
+      document.getElementById("profile-username").textContent = username;
+    } else {
+      window.location.href = "login.html";
+    }
+
+    // Go to home
+    function goHome() {
+      window.location.href = "home.html";
+    }
+
+    // Logout
+    function logoutUser() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
